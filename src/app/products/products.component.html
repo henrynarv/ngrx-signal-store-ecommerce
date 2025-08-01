@@ -1,0 +1,22 @@
+<!-- generar un mensaje de error bine sestilizado con tailwind -->
+@if (cartStore.errorMessage()) {
+<h1 class="text-xl text-white font-bold mts-4 text-center bg-slate-600 ">
+  <!-- Error al cargar productos -->
+
+  {{cartStore.errorMessage()}}
+
+
+
+</h1>
+
+}@else {
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6">
+  @for (item of cartStore.cartItems(); track item.id) {
+  <app-product-card [product]="item" (handleAdd)="addItemToCart($event)" />
+  <!-- @for (item of (products$ |async); track item.id) {
+  <app-product-card [product]="item" (handleAdd)="addItemToCart($event)" /> -->
+
+  }
+</div>
+
+}
